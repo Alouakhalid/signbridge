@@ -1,32 +1,32 @@
 <svg width="100%" height="240" viewBox="0 0 900 240" xmlns="http://www.w3.org/2000/svg">
-  <rect width="900" height="240" fill="#f3efe4"/>
-  <g fill="#c8c3b4">
+  <rect width="900" height="240" fill="#eef7f0"/>
+  <g fill="#bcd9c6">
     <circle cx="30" cy="30" r="2.2"/><circle cx="90" cy="30" r="2.2"/><circle cx="150" cy="30" r="2.2"/><circle cx="210" cy="30" r="2.2"/><circle cx="270" cy="30" r="2.2"/><circle cx="330" cy="30" r="2.2"/><circle cx="390" cy="30" r="2.2"/><circle cx="450" cy="30" r="2.2"/><circle cx="510" cy="30" r="2.2"/><circle cx="570" cy="30" r="2.2"/><circle cx="630" cy="30" r="2.2"/><circle cx="690" cy="30" r="2.2"/><circle cx="750" cy="30" r="2.2"/><circle cx="810" cy="30" r="2.2"/><circle cx="870" cy="30" r="2.2"/>
     <circle cx="30" cy="90" r="2.2"/><circle cx="90" cy="90" r="2.2"/><circle cx="150" cy="90" r="2.2"/><circle cx="210" cy="90" r="2.2"/><circle cx="270" cy="90" r="2.2"/><circle cx="330" cy="90" r="2.2"/><circle cx="390" cy="90" r="2.2"/><circle cx="450" cy="90" r="2.2"/><circle cx="510" cy="90" r="2.2"/><circle cx="570" cy="90" r="2.2"/><circle cx="630" cy="90" r="2.2"/><circle cx="690" cy="90" r="2.2"/><circle cx="750" cy="90" r="2.2"/><circle cx="810" cy="90" r="2.2"/><circle cx="870" cy="90" r="2.2"/>
     <circle cx="30" cy="150" r="2.2"/><circle cx="90" cy="150" r="2.2"/><circle cx="150" cy="150" r="2.2"/><circle cx="210" cy="150" r="2.2"/><circle cx="270" cy="150" r="2.2"/><circle cx="330" cy="150" r="2.2"/><circle cx="390" cy="150" r="2.2"/><circle cx="450" cy="150" r="2.2"/><circle cx="510" cy="150" r="2.2"/><circle cx="570" cy="150" r="2.2"/><circle cx="630" cy="150" r="2.2"/><circle cx="690" cy="150" r="2.2"/><circle cx="750" cy="150" r="2.2"/><circle cx="810" cy="150" r="2.2"/><circle cx="870" cy="150" r="2.2"/>
     <circle cx="30" cy="210" r="2.2"/><circle cx="90" cy="210" r="2.2"/><circle cx="150" cy="210" r="2.2"/><circle cx="210" cy="210" r="2.2"/><circle cx="270" cy="210" r="2.2"/><circle cx="330" cy="210" r="2.2"/><circle cx="390" cy="210" r="2.2"/><circle cx="450" cy="210" r="2.2"/><circle cx="510" cy="210" r="2.2"/><circle cx="570" cy="210" r="2.2"/><circle cx="630" cy="210" r="2.2"/><circle cx="690" cy="210" r="2.2"/><circle cx="750" cy="210" r="2.2"/><circle cx="810" cy="210" r="2.2"/><circle cx="870" cy="210" r="2.2"/>
   </g>
-  <g transform="translate(112,-10) scale(0.9)" stroke="#0d0d0d" stroke-width="2" fill="none">
+  <g transform="translate(112,-10) scale(0.9)" stroke="#14342a" stroke-width="2" fill="none">
     <polyline points="700,60 730,42 762,54 792,36 824,52" opacity="0.9"/>
     <polyline points="700,60 716,96 748,104 782,92 814,108" opacity="0.9"/>
     <line x1="730" y1="42" x2="748" y2="104" opacity="0.5"/>
     <line x1="762" y1="54" x2="782" y2="92" opacity="0.5"/>
   </g>
-  <g transform="translate(112,-10) scale(0.9)" fill="#0d0d0d">
+  <g transform="translate(112,-10) scale(0.9)" fill="#14342a">
     <circle cx="700" cy="60" r="6"><animate attributeName="r" values="6;8;6" dur="1.6s" repeatCount="indefinite"/></circle>
-    <circle cx="730" cy="42" r="5" fill="#c8ff3d" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.2s" repeatCount="indefinite"/></circle>
-    <circle cx="762" cy="54" r="5" fill="#ff78c8" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.4s" repeatCount="indefinite"/></circle>
-    <circle cx="792" cy="36" r="5" fill="#78aaff" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.6s" repeatCount="indefinite"/></circle>
-    <circle cx="824" cy="52" r="5" fill="#ffd640" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle>
-    <circle cx="716" cy="96" r="5" fill="#c8ff3d" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="1s" repeatCount="indefinite"/></circle>
-    <circle cx="748" cy="104" r="6" fill="#0d0d0d"><animate attributeName="r" values="6;8;6" dur="1.6s" begin="1.2s" repeatCount="indefinite"/></circle>
-    <circle cx="782" cy="92" r="5" fill="#ff78c8" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="1.4s" repeatCount="indefinite"/></circle>
-    <circle cx="814" cy="108" r="5" fill="#78aaff" stroke="#0d0d0d" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.3s" repeatCount="indefinite"/></circle>
+    <circle cx="730" cy="42" r="5" fill="#2ed3a3" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.2s" repeatCount="indefinite"/></circle>
+    <circle cx="762" cy="54" r="5" fill="#ff6f59" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle cx="792" cy="36" r="5" fill="#7f6cf0" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="824" cy="52" r="5" fill="#ffc63f" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="716" cy="96" r="5" fill="#2ed3a3" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="1s" repeatCount="indefinite"/></circle>
+    <circle cx="748" cy="104" r="6" fill="#14342a"><animate attributeName="r" values="6;8;6" dur="1.6s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="782" cy="92" r="5" fill="#ff6f59" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="814" cy="108" r="5" fill="#7f6cf0" stroke="#14342a" stroke-width="2.5"><animate attributeName="r" values="5;7;5" dur="1.6s" begin="0.3s" repeatCount="indefinite"/></circle>
   </g>
-  <text x="60" y="118" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="56" fill="#0d0d0d" letter-spacing="2">SIGNBRIDGE</text>
+  <text x="60" y="118" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="56" fill="#14342a" letter-spacing="2">SIGNBRIDGE</text>
   <g>
-    <rect x="63" y="145" width="492" height="48" rx="10" fill="#0d0d0d"/>
-    <rect x="57" y="139" width="492" height="48" rx="10" fill="#c8ff3d" stroke="#0d0d0d" stroke-width="3.5"/>
-    <text x="80" y="171" font-family="Arial, sans-serif" font-weight="bold" font-size="26" fill="#0d0d0d">learn to sign. get corrected instantly.</text>
+    <rect x="63" y="145" width="492" height="48" rx="10" fill="#14342a"/>
+    <rect x="57" y="139" width="492" height="48" rx="10" fill="#2ed3a3" stroke="#14342a" stroke-width="3.5"/>
+    <text x="80" y="171" font-family="Arial, sans-serif" font-weight="bold" font-size="26" fill="#14342a">learn to sign. get corrected instantly.</text>
   </g>
 </svg>
