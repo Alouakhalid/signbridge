@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignBridge — Real-time sign language practice, in your browser</title>
+<meta name="description" content="SignBridge turns your webcam into a sign-language fingerspelling coach. On-device AI, instant feedback, nothing leaves your machine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="bg3d"></canvas>
+<div class="aurora aurora-a"></div>
+<div class="aurora aurora-b"></div>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><path d="M16 2 L28 9 V23 L16 30 L4 23 V9 Z" fill="none" stroke="url(#lg)" stroke-width="2"/><path d="M11 20 V12 M11 16 h6 a3 3 0 0 1 3 3 v1 M11 16 h5 a2.5 2.5 0 0 0 2.5-2.5 V12" stroke="url(#lg)" stroke-width="2" fill="none" stroke-linecap="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#3ee6d8"/></linearGradient></defs></svg>
+    <span>SignBridge</span>
+  </div>
+  <div class="nav-links">
+    <a href="#studio">Studio</a>
+    <a href="#how">How it works</a>
+    <a href="#letters">Letters</a>
+    <a href="#why">Why</a>
+    <a class="nav-cta" href="https://github.com/Alouakhalid/signbridge">Code</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge reveal"><span class="pulse-dot"></span> On-device AI · nothing leaves your machine</div>
+  <h1 class="reveal">Learn to sign.<br><span class="grad">Get corrected instantly.</span></h1>
+  <p class="hero-sub reveal">SignBridge watches your hand through the webcam, reads 21 landmarks with an on-device neural network, and coaches your ASL fingerspelling in real time. No account, no upload, no server.</p>
+  <div class="hero-actions reveal">
+    <a href="#studio" class="btn btn-primary">Open the studio</a>
+    <a href="#how" class="btn btn-ghost">How it works</a>
+  </div>
+  <div class="hero-stats reveal">
+    <div><b>10</b><span>ASL letters</span></div>
+    <div class="sep"></div>
+    <div><b>98%</b><span>held-out accuracy</span></div>
+    <div class="sep"></div>
+    <div><b>0</b><span>frames uploaded</span></div>
+  </div>
+</header>
+
+<main>
+<section id="studio" class="studio">
+  <h2 class="section-title reveal">Practice <span class="grad">studio</span></h2>
+  <p class="section-sub reveal">Allow the camera, pick a letter, hold the sign. SignBridge scores every attempt.</p>
+
+  <div class="studio-grid reveal">
+    <div class="panel cam-panel">
+      <div class="cam-wrap" id="camWrap">
+        <video id="cam" playsinline muted></video>
+        <canvas id="overlay"></canvas>
+        <div class="cam-status" id="camStatus">
+          <div class="spinner"></div>
+          <p id="camStatusText">Loading the hand-tracking model…</p>
+          <button class="btn btn-primary hidden" id="camStart">Enable camera</button>
+        </div>
+        <div class="detect-chip" id="detectChip">
+          <span class="detect-letter" id="detectLetter">–</span>
+          <div class="detect-meta">
+            <span id="detectLabel">waiting for a hand</span>
+            <div class="conf-bar"><div class="conf-fill" id="confFill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cam-toolbar">
+        <button class="chip-btn" id="mirrorBtn" title="Mirror video">Mirror: on</button>
+        <button class="chip-btn" id="skeletonBtn" title="Toggle skeleton">Skeleton: on</button>
+        <span class="fps" id="fps"></span>
+      </div>
+    </div>
+
+    <div class="panel coach-panel">
+      <div class="coach-head">
+        <h3>Coach</h3>
+        <button class="chip-btn" id="newTargetBtn">New letter</button>
+      </div>
+      <div class="target-row">
+        <div class="target-card">
+          <span class="target-label">Sign this</span>
+          <span class="target-letter" id="targetLetter">A</span>
+        </div>
+        <img id="targetImg" class="target-img" alt="Reference sign" src="samples/A0.jpg">
+      </div>
+      <div class="hold-wrap">
+        <svg viewBox="0 0 80 80" class="hold-ring">
+          <circle cx="40" cy="40" r="34" class="hold-bg"/>
+          <circle cx="40" cy="40" r="34" class="hold-fg" id="holdFg"/>
+        </svg>
+        <div class="hold-text"><b id="holdState">Show the sign</b><span>hold steady to score</span></div>
+      </div>
+      <div class="score-row">
+        <div class="score"><b id="scoreVal">0</b><span>scored</span></div>
+        <div class="score"><b id="streakVal">0</b><span>streak</span></div>
+        <div class="score"><b id="accVal">—</b><span>accuracy</span></div>
+      </div>
+      <div class="letter-map" id="letterMap"></div>
+      <div class="coach-actions">
+        <button class="btn btn-ghost btn-sm" id="resetBtn">Reset session</button>
+      </div>
+      <div class="samples-box">
+        <p class="samples-title">No camera? Test the recognizer on sample photos:</p>
+        <div class="samples-row" id="samplesRow"></div>
+        <div class="sample-result" id="sampleResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <h2 class="section-title reveal">How it <span class="grad">works</span></h2>
+  <div class="how-grid reveal">
+    <div class="how-card"><div class="how-num">01</div><h3>See</h3><p>MediaPipe's hand landmarker finds your hand in each frame and returns 21 3D landmarks, entirely in the browser.</p></div>
+    <div class="how-card"><div class="how-num">02</div><h3>Normalize</h3><p>Landmarks are re-centered on the wrist, rotated upright and scaled, so the model reads the shape of the sign, not where your hand happens to be.</p></div>
+    <div class="how-card"><div class="how-num">03</div><h3>Classify</h3><p>A compact neural network (63 → 128 → 64 → 10), trained on 3,000 real signing photos, scores the frame against all ten letters in under a millisecond.</p></div>
+    <div class="how-card"><div class="how-num">04</div><h3>Coach</h3><p>Temporal smoothing filters out jitters, a hold-to-score loop checks stability, and per-letter stats show exactly where you slip.</p></div>
+  </div>
+</section>
+
+<section id="letters" class="letters">
+  <h2 class="section-title reveal">The ten <span class="grad">letters</span></h2>
+  <p class="section-sub reveal">A curated set of distinct ASL fingerspelling shapes, taught deeply rather than broadly.</p>
+  <div class="letters-grid reveal" id="lettersGrid"></div>
+</section>
+
+<section id="why" class="why">
+  <h2 class="section-title reveal">Why it <span class="grad">matters</span></h2>
+  <div class="why-grid reveal">
+    <div class="why-card big">
+      <b>430M</b>
+      <p>people live with disabling hearing loss (WHO, 2024) — over 5% of the world. Fingerspelling is the entry ramp to sign language, yet most learners never get feedback on their form. Practice without correction builds bad habits.</p>
+    </div>
+    <div class="why-card">
+      <b>Private by design</b>
+      <p>Every frame is processed on your device and discarded instantly. There is no video upload, no account, no analytics on your image.</p>
+    </div>
+    <div class="why-card">
+      <b>Free forever</b>
+      <p>Static site, free CDNs, zero infrastructure cost. Anyone with a browser and a webcam can use it.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <p>SignBridge — built for the ML Empowerment Build Challenge 4.0. Sample signing photos: <a href="https://huggingface.co/datasets/Marxulia/asl_sign_languages_alphabets_v03">ASL alphabet dataset</a> (CC-BY-4.0). Hand tracking: MediaPipe (Apache-2.0).</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/bg.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
