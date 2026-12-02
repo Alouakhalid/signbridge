@@ -1,38 +1,19 @@
 <svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7c8cff"/><stop offset="1" stop-color="#3ee6d8"/>
-    </linearGradient>
-  </defs>
-  <rect width="900" height="150" rx="16" fill="#0b0e22"/>
-  <g font-family="'Space Grotesk','Segoe UI',sans-serif" font-size="15" font-weight="600" fill="#eef0ff">
-    <g>
-      <rect x="30" y="45" width="150" height="60" rx="14" fill="#12173a" stroke="#7c8cff" stroke-opacity=".6"/>
-      <text x="105" y="71" text-anchor="middle">Webcam</text>
-      <text x="105" y="90" text-anchor="middle" font-size="11" fill="#9aa0c3" font-weight="400">live frames</text>
-    </g>
-    <g>
-      <rect x="230" y="45" width="170" height="60" rx="14" fill="#12173a" stroke="#7c8cff" stroke-opacity=".6"/>
-      <text x="315" y="71" text-anchor="middle">Hand landmarker</text>
-      <text x="315" y="90" text-anchor="middle" font-size="11" fill="#9aa0c3" font-weight="400">21 × 3D points</text>
-    </g>
-    <g>
-      <rect x="450" y="45" width="170" height="60" rx="14" fill="#12173a" stroke="#7c8cff" stroke-opacity=".6"/>
-      <text x="535" y="71" text-anchor="middle">Normalize</text>
-      <text x="535" y="90" text-anchor="middle" font-size="11" fill="#9aa0c3" font-weight="400">wrist · rotate · scale</text>
-    </g>
-    <g>
-      <rect x="670" y="45" width="200" height="60" rx="14" fill="#12173a" stroke="#3ee6d8" stroke-opacity=".7"/>
-      <text x="770" y="71" text-anchor="middle">Neural classifier</text>
-      <text x="770" y="90" text-anchor="middle" font-size="11" fill="#9aa0c3" font-weight="400">63 → 128 → 64 → 10</text>
-    </g>
+  <rect width="900" height="150" fill="#f3efe4"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="17" fill="#0d0d0d">
+    <g><rect x="33" y="45" width="150" height="60" rx="12" fill="#0d0d0d"/><rect x="27" y="39" width="150" height="60" rx="12" fill="#ffffff" stroke="#0d0d0d" stroke-width="3.5"/><text x="102" y="66" text-anchor="middle">1 · SEE</text><text x="102" y="88" text-anchor="middle" font-size="12.5" font-weight="normal">21 hand landmarks</text></g>
+    <g><rect x="233" y="45" width="170" height="60" rx="12" fill="#0d0d0d"/><rect x="227" y="39" width="170" height="60" rx="12" fill="#c8ff3d" stroke="#0d0d0d" stroke-width="3.5"/><text x="312" y="66" text-anchor="middle">2 · NORMALIZE</text><text x="312" y="88" text-anchor="middle" font-size="12.5" font-weight="normal">wrist · rotation · scale</text></g>
+    <g><rect x="453" y="45" width="170" height="60" rx="12" fill="#0d0d0d"/><rect x="447" y="39" width="170" height="60" rx="12" fill="#ff78c8" stroke="#0d0d0d" stroke-width="3.5"/><text x="532" y="66" text-anchor="middle">3 · CLASSIFY</text><text x="532" y="88" text-anchor="middle" font-size="12.5" font-weight="normal">MLP 63→128→64→10</text></g>
+    <g><rect x="673" y="45" width="170" height="60" rx="12" fill="#0d0d0d"/><rect x="667" y="39" width="170" height="60" rx="12" fill="#78aaff" stroke="#0d0d0d" stroke-width="3.5"/><text x="752" y="66" text-anchor="middle">4 · COACH</text><text x="752" y="88" text-anchor="middle" font-size="12.5" font-weight="normal">score, streak, stats</text></g>
   </g>
-  <g stroke="url(#pg)" stroke-width="2.5" fill="none">
-    <path d="M185 75 H225"/><path d="M405 75 H445"/><path d="M625 75 H665"/>
+  <g stroke="#0d0d0d" stroke-width="3.5" fill="none">
+    <line x1="180" y1="69" x2="222" y2="69"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.2s" repeatCount="indefinite"/></line>
+    <line x1="400" y1="69" x2="442" y2="69"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.2s" begin="0.3s" repeatCount="indefinite"/></line>
+    <line x1="620" y1="69" x2="662" y2="69"><animate attributeName="stroke-dasharray" values="0,60;60,0" dur="1.2s" begin="0.6s" repeatCount="indefinite"/></line>
   </g>
-  <g fill="#3ee6d8">
-    <circle r="4"><animateMotion dur="1.6s" repeatCount="indefinite" path="M185 75 H225"/></circle>
-    <circle r="4"><animateMotion dur="1.6s" begin="0.5s" repeatCount="indefinite" path="M405 75 H445"/></circle>
-    <circle r="4"><animateMotion dur="1.6s" begin="1s" repeatCount="indefinite" path="M625 75 H665"/></circle>
+  <g fill="#0d0d0d">
+    <polygon points="222,63 234,69 222,75"/>
+    <polygon points="442,63 454,69 442,75"/>
+    <polygon points="662,63 674,69 662,75"/>
   </g>
 </svg>
