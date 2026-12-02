@@ -7,8 +7,8 @@
 <meta name="description" content="SignBridge turns your webcam into a sign-language fingerspelling coach. On-device AI, instant feedback, nothing leaves your machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Caveat:wght@700&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -66,16 +66,18 @@
         <div class="mock-chip"><b>L</b><span>detected · 98%</span></div>
       </div>
       <div class="mrow"><em></em><div><b>Hold the sign…</b><small>keep it steady to score</small></div><span>0.4s</span></div>
-      <div class="mrow done"><em style="--c:#2fd28b"></em><div><b>Letter A — scored!</b><small>streak 4 · accuracy 92%</small></div><span>✓</span></div>
+      <div class="mrow done"><em style="--c:#1fae7a"></em><div><b>Letter A — scored!</b><small>streak 4 · accuracy 92%</small></div><span>✓</span></div>
     </div>
+    <div class="hand-note hn-hero">your hand, <b>21 points</b>,<br>zero uploads ↴</div>
     <div class="float f1"><b>21 landmarks</b><small>read every frame</small></div>
     <div class="float f2"><b>Hold to score</b><small>no lucky guesses</small></div>
   </div>
 </header>
 
+<svg class="bridge-arc" viewBox="0 0 420 40" aria-hidden="true"><path d="M8 32 Q 110 4 210 22 T 412 16"/></svg>
 <div class="marquee"><div>
-  <span>LEARN TO SIGN <i>✳</i></span><span>INSTANT FEEDBACK <i>✳</i></span><span>100% ON-DEVICE <i>✳</i></span><span>FREE FOREVER <i>✳</i></span><span>NO ACCOUNT <i>✳</i></span>
-  <span>LEARN TO SIGN <i>✳</i></span><span>INSTANT FEEDBACK <i>✳</i></span><span>100% ON-DEVICE <i>✳</i></span><span>FREE FOREVER <i>✳</i></span><span>NO ACCOUNT <i>✳</i></span>
+  <span>YOUR HANDS <i>✋</i></span><span>YOUR PACE <i>✌</i></span><span>SIGN A · B · C · D <i>🤟</i></span><span>LEARN BY DOING <i>👍</i></span><span>FEEDBACK IN A HEARTBEAT <i>🖐</i></span>
+  <span>YOUR HANDS <i>✋</i></span><span>YOUR PACE <i>✌</i></span><span>SIGN A · B · C · D <i>🤟</i></span><span>LEARN BY DOING <i>👍</i></span><span>FEEDBACK IN A HEARTBEAT <i>🖐</i></span>
 </div></div>
 
 <main>
@@ -162,6 +164,7 @@
   <div class="sec-head reveal">
     <h2>The ten <em>letters</em></h2>
     <p>A curated set of distinct ASL fingerspelling shapes, taught deeply rather than broadly.</p>
+    <span class="hand-note hn-letters">tap a card, hold the pose, <b>own the letter</b> →</span>
   </div>
   <div class="letters-grid reveal" id="lettersGrid"></div>
 </section>
@@ -191,6 +194,6 @@
   <p>SignBridge — built for the <b>ML Empowerment Build Challenge 4.0</b>. Sample signing photos: <a href="https://huggingface.co/datasets/Marxulia/asl_sign_languages_alphabets_v03">ASL alphabet dataset</a> (CC-BY-4.0) · Hand tracking: MediaPipe (Apache-2.0).</p>
 </footer>
 
-<script type="module" src="js/app.js?v=3"></script>
+<script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>
